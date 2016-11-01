@@ -38,11 +38,11 @@ if command == "push"
 
     file = File.open(dir+item, "r")
     # Escape new line and carriage return
-    contents = file.read.gsub("\n","\\n").gsub("\r", "\\r")
-    path = "{\"#{item}\": \"#{(contents)}\"}"
+    content = file.read.gsub("\n","\\n").gsub("\r", "\\r")
+    json_content = "{\"#{item}\": \"#{(content)}\"}"
 
     # Need a tmp file to use the Upload endpoint
-    File.write('tmp.json', path)
+    File.write('tmp.json', json_content)
     file = File.open("tmp.json", "rb")
     request_params = PhraseApp::RequestParams::UploadParams.new(
       file:file,
