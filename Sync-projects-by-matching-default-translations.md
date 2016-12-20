@@ -1,6 +1,6 @@
 This script demonstrates using the API to sync two project where the keys are different, but some translations in the default locales are the same. Matching translations in the default locales will be copied from project a to project b to all other locales which are contained in both projects if there is no translation for that locale yet.
 
-```
+```ruby
 # This script expects and API_ACCESS_TOKEN and ids of projects in PROJECT_A and PROJECT_B set in the env
 #
 # This script copies translation between two projects which share some translations but not necessary the same keys.
