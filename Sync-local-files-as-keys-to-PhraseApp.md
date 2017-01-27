@@ -38,7 +38,7 @@ if command == "push"
 
     file = File.open(dir+item, "r")
     # Escape new line and carriage return
-    content = file.read.gsub("\n","\\n").gsub("\r", "\\r")
+    content = file.read.gsub("\n","\\n").gsub("\r", "\\r").gsub("\"", "\\\"")
     json_content = "{\"#{item}\": \"#{(content)}\"}"
 
     # Need a tmp file to use the Upload endpoint
